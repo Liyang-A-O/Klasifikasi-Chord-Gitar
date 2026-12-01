@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block judul %}Klasifikasi Chord Gitar{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-isi">
+      <a class="merek" href="{{ url_for('beranda') }}">Chord Gitar</a>
+      <button class="tombol-menu" id="tombol-menu" type="button" aria-expanded="false" aria-controls="menu-utama"
+              aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="menu-utama" id="menu-utama" aria-label="Menu utama">
+        <a class="menu {{ 'aktif' if aktif == 'beranda' }}" href="{{ url_for('beranda') }}">Beranda</a>
+        <a class="menu {{ 'aktif' if aktif == 'klasifikasi' }}" href="{{ url_for('klasifikasi.halaman') }}">Klasifikasi</a>
+        <a class="menu {{ 'aktif' if aktif == 'riwayat' }}" href="{{ url_for('riwayat.daftar') }}">Riwayat</a>
+        <span class="pemisah"></span>
+        <span class="nama">{{ current_user.nama_lengkap.split(' ')[0] }}</span>
+        <form method="post" action="{{ url_for('auth.logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="tautan-tombol" type="submit">Keluar</button>
+        </form>
+      </nav>
+    </div>
+  </header>
+  <main class="isi">
+    {% with daftar = get_flashed_messages(with_categories=true) %}
+      {% for kategori, pesan in daftar %}<div class="pesan {{ kategori }}" role="alert">{{ pesan }}</div>{% endfor %}
+    {% endwith %}
+    {% block isi %}{% endblock %}
+  </main>
+  <script src="{{ url_for('static', filename='js/nav.js') }}"></script>
+  {% block skrip %}{% endblock %}
+</body>
+</html>

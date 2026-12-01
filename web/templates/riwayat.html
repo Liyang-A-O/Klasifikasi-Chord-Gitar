@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block judul %}Riwayat Klasifikasi{% endblock %}
+{% block isi %}
+<h1>Riwayat Klasifikasi</h1>
+<div class="saring">
+  <form id="form-saring" method="get" action="{{ url_for('riwayat.daftar') }}" class="saring" style="margin:0">
+    <input type="search" name="q" value="{{ q }}" placeholder="Cari nama berkas" aria-label="Cari nama berkas">
+    <select name="chord" aria-label="Saring chord">
+      <option value="">Filter chord: Semua</option>
+      {% for c in daftar_chord %}<option value="{{ c }}" {{ 'selected' if c == chord }}>{{ c }}</option>{% endfor %}
+    </select>
+    <button class="tombol garis" type="submit">Cari</button>
+  </form>
+  <form class="dorong" method="post" action="{{ url_for('riwayat.hapus_semua') }}" data-konfirmasi="Hapus seluruh riwayat? Tindakan ini tidak dapat dibatalkan.">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="tombol merah" type="submit" {{ 'disabled' if total_semua == 0 }}>Hapus Semua Riwayat</button>
+  </form>
+</div>
+
+<div class="gulir-tabel" id="gulir-tabel">
+  <div class="tombol-gulir" aria-hidden="false">
+    <span class="kecil">Geser tabel</span>
+    <button type="button" class="tombol garis kecil-tombol" data-arah="-1" aria-label="Geser tabel ke kiri">&#8249;</button>
+    <button type="button" class="tombol garis kecil-tombol" data-arah="1" aria-label="Geser tabel ke kanan">&#8250;</button>
+  </div>
+  <div class="wadah-tabel" tabindex="0" aria-label="Tabel riwayat, dapat digeser ke samping">
+<table class="tabel">
+  <thead><tr><th>No</th><th>Waktu</th><th>Nama Berkas</th><th>Chord</th><th>Keyakinan</th><th>Aksi</th></tr></thead>
+  <tbody>
+  {% for r in hal.items %}
+    <tr>
+      <td>{{ (hal.page - 1) * hal.per_page + loop.index }}</td>
+      <td>{{ r.waktu_klasifikasi | waktu('%d/%m %H:%M') }}</td>
+      <td>{{ r.nama_berkas_uji }}</td>
+      <td>{{ r.chord.nama_chord }}</td>
+      <td>{{ r.tingkat_keyakinan | persen }}</td>
+      <td><div class="aksi-baris">
+        <a href="{{ url_for('riwayat.lihat', id_riwayat=r.id_riwayat) }}">Lihat</a>
+        <form method="post" action="{{ url_for('riwayat.hapus', id_riwayat=r.id_riwayat) }}" data-konfirmasi="Hapus data riwayat ini?">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="kembali" value="{{ request.full_path }}">
+          <button class="tautan-merah" type="submit">Hapus</button>
+        </form>
+      </div></td>
+    </tr>
+  {% else %}
+    <tr><td class="kosong" colspan="6">{{ 'Tidak ada riwayat yang sesuai.' if (q or chord) else 'Belum ada riwayat klasifikasi.' }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+  </div>
+</div>
+
+<div class="kaki-tabel">
+  <span class="kecil">Menampilkan {{ hal.items | length }} dari {{ hal.total }} data</span>
+  {% if hal.pages > 1 %}
+  <nav class="halaman" aria-label="Navigasi halaman">
+    {% if hal.has_prev %}<a href="{{ url_for('riwayat.daftar', q=q, chord=chord, halaman=hal.prev_num) }}">Sebelumnya</a>{% else %}<span class="mati">Sebelumnya</span>{% endif %}
+    {% for n in hal.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
+      {% if n is none %}<span class="mati">…</span>
+      {% elif n == hal.page %}<span class="kini">{{ n }}</span>
+      {% else %}<a href="{{ url_for('riwayat.daftar', q=q, chord=chord, halaman=n) }}">{{ n }}</a>{% endif %}
+    {% endfor %}
+    {% if hal.has_next %}<a href="{{ url_for('riwayat.daftar', q=q, chord=chord, halaman=hal.next_num) }}">Berikutnya</a>{% else %}<span class="mati">Berikutnya</span>{% endif %}
+  </nav>
+  {% endif %}
+</div>
+{% endblock %}
+{% block skrip %}<script src="{{ url_for('static', filename='js/riwayat.js') }}"></script>{% endblock %}

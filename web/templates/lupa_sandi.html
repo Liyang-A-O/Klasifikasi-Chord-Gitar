@@ -1,0 +1,7 @@
+{% extends "auth_base.html" %}
+{% block judul %}Lupa Kata Sandi{% endblock %}
+{% block isi %}
+<h1>Lupa Kata Sandi</h1>
+<p>Sistem ini belum menyediakan pengaturan ulang kata sandi melalui surel. Hubungi pengelola sistem untuk mengatur ulang kata sandi akun Anda.</p>
+<a class="tombol penuh" href="{{ url_for('auth.login') }}">Kembali ke Halaman Masuk</a>
+{% endblock %}

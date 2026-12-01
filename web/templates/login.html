@@ -1,0 +1,22 @@
+{% extends "auth_base.html" %}
+{% block judul %}Masuk{% endblock %}
+{% block isi %}
+<h1>Masuk</h1>
+<p>Masukkan surel dan kata sandi Anda</p>
+{% with daftar = get_flashed_messages(with_categories=true) %}
+  {% for kategori, pesan in daftar %}<div class="pesan {{ kategori }}" role="alert">{{ pesan }}</div>{% endfor %}
+{% endwith %}
+<form method="post" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="email">Surel</label>
+  <input id="email" name="email" type="email" value="{{ email }}" placeholder="nama@contoh.com" autocomplete="email" required>
+  <label for="kata_sandi">Kata Sandi</label>
+  <input id="kata_sandi" name="kata_sandi" type="password" autocomplete="current-password" required>
+  <div class="baris-antara">
+    <label><input type="checkbox" name="ingat_saya" value="1"> Ingat saya</label>
+    <a href="{{ url_for('auth.lupa_sandi') }}">Lupa kata sandi</a>
+  </div>
+  <button class="tombol penuh" type="submit">Masuk</button>
+</form>
+<p class="bawah-kartu">Belum memiliki akun? <a href="{{ url_for('auth.registrasi') }}">Daftar di sini</a></p>
+{% endblock %}

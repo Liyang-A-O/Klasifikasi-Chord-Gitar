@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block isi %}
+<section class="sambutan">
+  <h1>Kenali Chord Gitar Anda dari Suaranya</h1>
+  <p>Unggah atau rekam permainan gitar Anda, sistem akan mengenali chord yang dimainkan</p>
+  <a class="tombol" href="{{ url_for('klasifikasi.halaman') }}">Mulai Klasifikasi</a>
+</section>
+<section class="tiga">
+  <div class="kartu"><h3>1. Unggah Audio</h3><p>Pilih berkas WAV atau rekam langsung dari mikrofon perangkat</p></div>
+  <div class="kartu"><h3>2. Ekstraksi Fitur</h3><p>Sistem menghitung fitur Chroma dan MFCC dari sinyal audio</p></div>
+  <div class="kartu"><h3>3. Hasil Chord</h3><p>Model SVM menampilkan nama chord beserta tingkat keyakinan</p></div>
+</section>
+{% endblock %}

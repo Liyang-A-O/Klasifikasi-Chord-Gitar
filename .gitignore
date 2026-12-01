@@ -1,0 +1,7 @@
+modelling/data/archive/*
+!modelling/data/archive/.gitkeep
+web/instance/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.env

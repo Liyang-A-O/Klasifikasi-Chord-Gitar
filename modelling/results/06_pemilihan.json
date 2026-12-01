@@ -1,0 +1,11 @@
+{
+  "skenario": "S1",
+  "fitur": "Chroma",
+  "C": 1000,
+  "gamma": 0.0001,
+  "f1_macro_uji": 0.907428849079372,
+  "kandidat_berdekatan": [
+    "S1"
+  ],
+  "selisih_poin_persen": 7.263777908516245
+}

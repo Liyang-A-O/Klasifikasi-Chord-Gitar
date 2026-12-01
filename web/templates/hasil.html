@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block judul %}Hasil Klasifikasi{% endblock %}
+{% block isi %}
+<h1>Hasil Klasifikasi</h1>
+<p class="kecil">{{ h.nama_berkas }} · {{ h.waktu | waktu }}</p>
+{% set ragu = h.keyakinan < 0.6 %}
+<div class="hasil">
+  <div class="kartu-chord {{ 'ragu' if ragu }}">
+    <div>Chord Terdeteksi</div>
+    <div class="chord">{{ h.chord }}</div>
+    <div>Tingkat keyakinan {{ h.keyakinan | persen }}</div>
+    {% if ragu %}
+    <p class="kecil">Model kurang yakin. Periksa chord lain pada daftar di samping, lalu coba petik ulang dengan lebih jelas.</p>
+    {% endif %}
+  </div>
+  <div class="peluang">
+    <h2>Lima Kelas dengan Peluang Tertinggi</h2>
+    {% for nama, p in h.top5 %}
+    <div class="batang">
+      <span>{{ nama }}</span>
+      <div class="jalur"><div class="isi-batang" style="width: {{ '%.1f' % (100 * p) }}%"></div></div>
+      <span class="nilai">{{ p | persen }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+<div class="aksi">
+  {% if dari_riwayat %}
+    <a class="tombol garis" href="{{ url_for('riwayat.daftar') }}">Kembali ke Riwayat</a>
+  {% else %}
+    <form method="post" action="{{ url_for('riwayat.simpan') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="tombol" type="submit">Simpan ke Riwayat</button>
+    </form>
+    <a class="tombol garis" href="{{ url_for('klasifikasi.halaman') }}">Klasifikasi Ulang</a>
+  {% endif %}
+</div>
+{% endblock %}

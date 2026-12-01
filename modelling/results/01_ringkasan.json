@@ -1,0 +1,117 @@
+{
+  "total_berkas": 1760,
+  "berkas_rusak": [],
+  "per_split_kelas": {
+    "Test": {
+      "Am": 40,
+      "Bb": 40,
+      "Bdim": 40,
+      "C": 40,
+      "Dm": 40,
+      "Em": 40,
+      "F": 40,
+      "G": 40
+    },
+    "Training": {
+      "Am": 180,
+      "Bb": 180,
+      "Bdim": 180,
+      "C": 180,
+      "Dm": 180,
+      "Em": 180,
+      "F": 180,
+      "G": 180
+    }
+  },
+  "gitar": {
+    "Training": {
+      "nyata": [
+        "AcousticGuitar_RodrigoMercador",
+        "Acustic_Miguel",
+        "Classic2_Carolina",
+        "Classic3_Carolina",
+        "ClassicA_Miguel",
+        "ClassicCleanGB",
+        "ClassicCleanGB_JO",
+        "Classic_Jegundo",
+        "Classic_Miguel",
+        "Classic_Simona",
+        "Electric_Fabi",
+        "Retro GB_JO",
+        "RetroGB_JO",
+        "RockGB_JO",
+        "RootsGB_JO",
+        "acousticguitar_Mari",
+        "acousticguitar_SalomCΓòá┬║Andrade",
+        "acusticBG_JO",
+        "acusticGB_JO",
+        "classical_AfonsoLemos",
+        "classical_henrique",
+        "electric_Isabel",
+        "eletricguitar_Mari"
+      ],
+      "virtual": [
+        "AcusticPlug1",
+        "AcusticPlug10",
+        "AcusticPlug11",
+        "AcusticPlug12",
+        "AcusticPlug13",
+        "AcusticPlug14",
+        "AcusticPlug15",
+        "AcusticPlug16",
+        "AcusticPlug17",
+        "AcusticPlug18",
+        "AcusticPlug19",
+        "AcusticPlug2",
+        "AcusticPlug20",
+        "AcusticPlug21",
+        "AcusticPlug22",
+        "AcusticPlug23",
+        "AcusticPlug24",
+        "AcusticPlug25",
+        "AcusticPlug3",
+        "AcusticPlug4",
+        "AcusticPlug5",
+        "AcusticPlug6",
+        "AcusticPlug7",
+        "AcusticPlug8",
+        "AcusticPlug9",
+        "AcustiicPlug10",
+        "AcustiicPlug11",
+        "AcustiicPlug12",
+        "AcustiicPlug13",
+        "AcustiicPlug14",
+        "AcustiicPlug6",
+        "AcustiicPlug8",
+        "AcustiicPlug9"
+      ]
+    },
+    "Test": {
+      "nyata": [
+        "AcusticVince_JO",
+        "ClassicVince_JO",
+        "Classic_Jo",
+        "Electric1_LInda",
+        "Electric2_LInda"
+      ],
+      "virtual": [
+        "AcusticPlug26",
+        "AcusticPlug27",
+        "AcusticPlug28",
+        "AcusticPlug29",
+        "AcusticPlug30"
+      ]
+    }
+  },
+  "sampling_rate": {
+    "16000": 973,
+    "44100": 787
+  },
+  "durasi": {
+    "min": 1.1236,
+    "berkas_min": "Training\\Bb\\Bb_Classic3_Carolina_1.wav",
+    "maks": 16.3439,
+    "berkas_maks": "Training\\Em\\Em_Acustic_Miguel_3.wav",
+    "rata_rata": 5.470757500000001
+  }
+}

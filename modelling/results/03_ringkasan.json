@@ -1,0 +1,16 @@
+{
+  "durasi_target": 2.0,
+  "rekaman_diproses": 1760,
+  "rekaman_dipakai": 1759,
+  "dikeluarkan": [
+    {
+      "file": "Training\\Am\\Am_Classic3_Carolina_1.wav",
+      "trimmed_duration": 0.906
+    }
+  ],
+  "dimensi": {
+    "S1": 24,
+    "S2": 26,
+    "S3": 50
+  }
+}

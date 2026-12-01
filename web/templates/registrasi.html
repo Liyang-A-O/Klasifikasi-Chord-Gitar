@@ -1,0 +1,24 @@
+{% extends "auth_base.html" %}
+{% block judul %}Daftar{% endblock %}
+{% block isi %}
+<h1>Daftar Akun</h1>
+<p>Buat akun untuk menyimpan riwayat latihan Anda</p>
+{% with daftar = get_flashed_messages(with_categories=true) %}
+  {% for kategori, pesan in daftar %}<div class="pesan {{ kategori }}" role="alert">{{ pesan }}</div>{% endfor %}
+{% endwith %}
+<form method="post" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="nama_lengkap">Nama Lengkap</label>
+  <input id="nama_lengkap" name="nama_lengkap" type="text" maxlength="100" value="{{ isian.nama_lengkap }}" autocomplete="name" required>
+  <label for="email">Surel</label>
+  <input id="email" name="email" type="email" maxlength="100" value="{{ isian.email }}" autocomplete="email" required>
+  <label for="kata_sandi">Kata Sandi</label>
+  <input id="kata_sandi" name="kata_sandi" type="password" autocomplete="new-password" required>
+  <p class="kecil">Minimal 8 karakter</p>
+  <label for="konfirmasi_kata_sandi">Konfirmasi Kata Sandi</label>
+  <input id="konfirmasi_kata_sandi" name="konfirmasi_kata_sandi" type="password" autocomplete="new-password" required>
+  <p></p>
+  <button class="tombol penuh" type="submit">Daftar</button>
+</form>
+<p class="bawah-kartu">Sudah memiliki akun? <a href="{{ url_for('auth.login') }}">Masuk di sini</a></p>
+{% endblock %}

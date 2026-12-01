@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block judul %}{% endblock %} – Klasifikasi Chord Gitar</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth">
+  <div class="auth-wadah">
+    <div class="kartu-auth">
+      {% block isi %}{% endblock %}
+    </div>
+  </div>
+  <script src="{{ url_for('static', filename='js/nav.js') }}"></script>
+</body>
+</html>

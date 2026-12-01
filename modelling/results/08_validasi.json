@@ -1,0 +1,38 @@
+{
+  "mfcc_selisih_maks": 2.100986353781309e-07,
+  "mfcc_korelasi_min": 0.9999999999999989,
+  "chroma_identik": true,
+  "svm": [
+    {
+      "C": 1,
+      "gamma": "scale",
+      "% prediksi sama": 100.0,
+      "selisih nilai keputusan maks": 0.0007432725561833387,
+      "jumlah SV sendiri": 694,
+      "jumlah SV sklearn": 693,
+      "F1 sendiri": 0.8745,
+      "F1 sklearn": 0.8745
+    },
+    {
+      "C": 10,
+      "gamma": 0.01,
+      "% prediksi sama": 100.0,
+      "selisih nilai keputusan maks": 0.0008743494203575786,
+      "jumlah SV sendiri": 560,
+      "jumlah SV sklearn": 560,
+      "F1 sendiri": 0.8891,
+      "F1 sklearn": 0.8891
+    },
+    {
+      "C": 100,
+      "gamma": 0.1,
+      "% prediksi sama": 100.0,
+      "selisih nilai keputusan maks": 0.0005977662344666124,
+      "jumlah SV sendiri": 1128,
+      "jumlah SV sklearn": 1129,
+      "F1 sendiri": 0.8228,
+      "F1 sklearn": 0.8228
+    }
+  ],
+  "metrik_sama": true
+}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block judul %}Klasifikasi Chord{% endblock %}
+{% block isi %}
+<h1>Klasifikasi Chord</h1>
+<p>Unggah berkas audio berformat WAV atau rekam langsung melalui mikrofon</p>
+
+<form id="form-klasifikasi" method="post" action="{{ url_for('klasifikasi.proses') }}" enctype="multipart/form-data"
+      data-periksa="{{ url_for('klasifikasi.periksa') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="dua">
+    <div class="area-unggah" id="area-unggah">
+      <strong>Seret dan lepas berkas audio di sini</strong>
+      <span class="kecil">Format WAV, maksimal 5 MB, durasi 1 sampai 5 detik</span>
+      <label class="tombol" for="berkas">Pilih Berkas</label>
+      <input id="berkas" name="berkas" type="file" accept=".wav,audio/wav,audio/x-wav" hidden>
+    </div>
+    <div class="rekam">
+      <h2>Rekam Langsung</h2>
+      <div class="tengah">
+        <button type="button" class="tombol-rekam" id="tombol-rekam" aria-label="Mulai merekam"></button>
+        <span class="waktu-rekam" id="waktu-rekam">0,0 / 5,0 detik</span>
+        <span class="kecil" id="status-rekam">Tekan untuk merekam, maksimal 5 detik</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pesan error" id="pesan-berkas" role="alert" hidden></div>
+
+  <div class="info-berkas">
+    <div>
+      <div class="nama" id="nama-berkas">Belum ada berkas dipilih</div>
+      <div class="kecil" id="ringkas-berkas">Pilih berkas atau rekam audio terlebih dahulu</div>
+    </div>
+    <button class="tombol hijau" id="tombol-klasifikasi" type="submit">
+      <span class="label">Klasifikasikan</span><span class="memproses">Memproses…</span>
+    </button>
+  </div>
+</form>
+{% endblock %}
+{% block skrip %}
+<script src="{{ url_for('static', filename='js/recorder.js') }}"></script>
+<script src="{{ url_for('static', filename='js/klasifikasi.js') }}"></script>
+{% endblock %}
