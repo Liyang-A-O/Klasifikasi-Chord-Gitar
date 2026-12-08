@@ -25,7 +25,7 @@ chord-classifier/
 ├── web/
 │   ├── app.py                   # create_app(); model dimuat sekali saat start
 │   ├── models.py                # 6 tabel sesuai Tabel 3.4 + data awal
-│   ├── keamanan.py              # token CSRF + Content-Security-Policy (KNF-07)
+│   ├── keamanan.py              # token CSRF + Content-Security-Policy (KNF-04)
 │   ├── auth/routes.py           # registrasi, login, logout (KF-01–03)
 │   ├── klasifikasi/
 │   │   ├── validasi.py          # WAV, ≤5 MB, 1–5 detik (KF-06)
@@ -61,7 +61,7 @@ pytest                                     # 47 pengujian: BB-01–BB-25, KNF, b
   Untuk kembali ke SQLite, beri tanda `#` pada baris tersebut.
 - Perekaman mikrofon butuh *secure context*: buka lewat `http://127.0.0.1` / `localhost`, atau HTTPS
   bila diakses dari perangkat lain.
-- Tidak ada CDN, font, atau layanan luar; CSP `default-src 'self'` memastikannya (KNF-07).
+- Tidak ada CDN, font, atau layanan luar; CSP `default-src 'self'` memastikannya (KNF-04).
 - Untuk deployment, isi variabel lingkungan `CHORD_SECRET_KEY` dan jalankan dengan server WSGI
   (mis. `waitress-serve --call web.app:create_app` di Windows atau gunicorn di Linux).
 
@@ -120,7 +120,10 @@ scikit-learn hanya dipakai di `08_validasi_implementasi.ipynb` sebagai pembandin
 4. **Saat grid search, prediksi memakai voting** (tanpa Platt) agar cepat. Model akhir dan
    evaluasi data uji memakai Platt scaling + peluang tertinggi (3.7 langkah 6).
 5. **Nama gitar diambil dari nama berkas** `<Chord>_<Gitar>_<Petikan>.wav`; gitar dengan kata
-   `Plug` dianggap virtual. Cek `results/01_ringkasan.json` setelah data latih lengkap.
+   `Plug` (plugin) atau `GB`/`BG` (GarageBand) dianggap virtual, sesuai deskripsi Kaggle
+   (bagian sintetis dibuat dengan GarageBand dan plugin). Setelah nama yang ditulis tidak
+   konsisten digabung, data latih = 15 nyata + 30 virtual, data uji = 5 + 5.
+   Cek `results/01_ringkasan.json` setelah data latih lengkap.
    Beberapa nama berkas memuat spasi atau titik ganda (mis. `F_Classic_Jo_1..wav`); sudah ditangani.
 6. **Bias SVM pada kasus semua α di batas C** memakai titik tengah seperti LIBSVM; scikit-learn
    memilih nilai lain. Hanya terjadi pada kombinasi yang sangat lemah (mis. C=0,1, γ=0,001) dan

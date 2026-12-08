@@ -31,20 +31,12 @@
         "Classic2_Carolina",
         "Classic3_Carolina",
         "ClassicA_Miguel",
-        "ClassicCleanGB",
-        "ClassicCleanGB_JO",
         "Classic_Jegundo",
         "Classic_Miguel",
         "Classic_Simona",
         "Electric_Fabi",
-        "Retro GB_JO",
-        "RetroGB_JO",
-        "RockGB_JO",
-        "RootsGB_JO",
         "acousticguitar_Mari",
         "acousticguitar_SalomCΓòá┬║Andrade",
-        "acusticBG_JO",
-        "acusticGB_JO",
         "classical_AfonsoLemos",
         "classical_henrique",
         "electric_Isabel",
@@ -83,7 +75,15 @@
         "AcustiicPlug14",
         "AcustiicPlug6",
         "AcustiicPlug8",
-        "AcustiicPlug9"
+        "AcustiicPlug9",
+        "ClassicCleanGB",
+        "ClassicCleanGB_JO",
+        "Retro GB_JO",
+        "RetroGB_JO",
+        "RockGB_JO",
+        "RootsGB_JO",
+        "acusticBG_JO",
+        "acusticGB_JO"
       ]
     },
     "Test": {
@@ -109,9 +109,9 @@
   },
   "durasi": {
     "min": 1.1236,
-    "berkas_min": "Training\\Bb\\Bb_Classic3_Carolina_1.wav",
+    "berkas_min": "Training/Bb/Bb_Classic3_Carolina_1.wav",
     "maks": 16.3439,
-    "berkas_maks": "Training\\Em\\Em_Acustic_Miguel_3.wav",
+    "berkas_maks": "Training/Em/Em_Acustic_Miguel_3.wav",
     "rata_rata": 5.470757500000001
   }
 }

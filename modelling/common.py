@@ -54,8 +54,10 @@ def guitar_of(filename):
 
 
 def source_of(guitar):
-    """Gitar virtual pada dataset ini bernama ...Plug<nomor> (plugin penyintesis suara)."""
-    return "virtual" if "plug" in guitar.lower() else "nyata"
+    """Gitar virtual (sintetis) pada dataset ini dibuat dengan plugin (nama memuat "Plug")
+    atau GarageBand (nama memuat "GB"/"BG", misalnya RockGB_JO dan acusticBG_JO)."""
+    g = guitar.replace(" ", "")
+    return "virtual" if ("plug" in g.lower() or "GB" in g or "BG" in g) else "nyata"
 
 
 def read_metadata():

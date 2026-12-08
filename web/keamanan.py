@@ -1,4 +1,4 @@
-"""Perlindungan CSRF sederhana dan header keamanan (KNF-07).
+"""Perlindungan CSRF sederhana dan header keamanan (KNF-04).
 
 - Setiap permintaan POST wajib membawa token CSRF dari sesi (kolom formulir csrf_token
   atau header X-CSRF-Token untuk permintaan fetch).

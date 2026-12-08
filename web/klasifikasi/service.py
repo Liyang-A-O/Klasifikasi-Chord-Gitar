@@ -4,7 +4,7 @@ Artefak dimuat SATU KALI saat aplikasi dijalankan (Subbab 3.5.1):
   artifacts/model.joblib   SVM one-vs-one + 28 pasang A, B Platt + urutan kelas
   artifacts/scaler.joblib  rata-rata dan simpangan baku data latih
   artifacts/config.json    parameter preprocessing & fitur, skenario terpilih
-Audio diproses di server ini saja dan tidak dikirim ke layanan pihak ketiga (KNF-07).
+Audio diproses di server ini saja dan tidak dikirim ke layanan pihak ketiga (KNF-04).
 """
 import os
 import tempfile
